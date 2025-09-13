@@ -1,0 +1,34 @@
+name: Python CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        # We'll use a placeholder for your test script.
+        # You would replace `your_test_script.py` with your actual test file.
+        # For a simple run, you can use `python my_test_file.py`
+        # For more complex tests, you might use `pytest` or `unittest`.
+        run: |
+          python ./tests/test_dps.py # Replace with your test command
